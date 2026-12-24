@@ -13,6 +13,14 @@ Works on **vRP / vRPeX / Creative (network & v5)**, **ESX** and **QBCore**.
 
 Start them **before** `rgarage_rtech` in `server.cfg`.
 
+The server also needs **OneSync** enabled and **GTA game build 3095 or newer**:
+
+```cfg
+set sv_enforceGameBuild 3095
+```
+
+A newer build than this one is fine: keep yours.
+
 ## 2. Import the database
 
 Run `rgarage_rtech.sql` once. It stores telemetry / manual-gear state per player.
@@ -67,6 +75,34 @@ Config.Commands = {
 - **vRP / Creative**: key = group/permission name (exact case from `Groups.lua`).
 - **ESX**: key matches the permission group (`getGroup()`) **or** the job name.
 - **QBCore**: key matches the **job** name or the **gang** name.
+
+### Install with no item — `/rtechinstall`
+
+```lua
+Config.InstallCommand = {
+    enabled = true,
+    name    = "rtechinstall",
+    groups  = {}             -- {} = ANY player | restrict to your staff here, same keys as above
+}
+```
+
+From the driver's seat: pick the model, place the device, confirm. The install then runs on the
+device's own screen. **Add your staff group before opening the server**, or every player can install for free.
+
+### Keys
+
+- **Hold `,` (comma)** or SELECT on a gamepad: opens the menu, same as `/rtech`. The device writes the key on its screen.
+  A quick tap keeps its old job (comma = traction control, `M` / SELECT = manual gearbox). `Config.MenuKey`.
+- **Shift keys**: "RTECH: shift up / shift down" in ESC > Settings > Key Bindings > FiveM. Empty until the player picks
+  them; the game's own keys keep working unless `Config.GearKeys.blockGameKeys = true`.
+
+### Manual gearbox: what the server needs
+
+- Game build **3095 or newer** (`sv_enforceGameBuild`). The gearbox is the game's own.
+- The `strAdvancedFlags` line in the vehicle's `handling.meta`. Many add-on cars do not have it and RTECH warns the player.
+  **`tools/add_advanced_flags.bat`** (Windows) adds it: put the file inside your vehicles folder and double click. It lists
+  the cars without the line, asks before writing, keeps a copy of every file and adds the flag as `0`, which changes nothing
+  in how the car drives. Restart the server afterwards. If the server is on Linux, run it on your PC and upload the files.
 
 ## 6. Creating the item (step by step)
 
@@ -145,6 +181,19 @@ Config.Progress = { enabled = true, type = "event" }
 ```
 
 ---
+
+## 8. The physical device — `config.lua`
+
+The RTECH is also a prop inside the car, with the live screen on its glass (four models: RT450, RT550, RT600, RT700).
+
+- When installing, the player picks the model; the panel on the screen takes the same look.
+- Right after that he places it: keyboard and mouse or gamepad, the keys are shown on the screen. The place is saved per plate.
+- To move it later, or to add it to a car that already had the RTECH: `DEVICE` button in the hub.
+- The screen is on while the engine is running, for everyone in the car and next to it.
+- `Config.Device` has the options; `enabled = false` keeps only the panel on the screen.
+
+The two new database columns are created by the script when it starts. After updating, run `refresh`, restart the resource and
+have the players reconnect once: the models are streamed files.
 
 ## Quick start per framework
 

@@ -26,10 +26,16 @@ The player installs the RTech in a car and gets a digital dash on screen, the ki
 - **Acceleration timers**: 0-60 and 0-100 runs timed on screen
 - **Boost gauge**: a separate probe that follows the device
 
+### The device in the car
+
+- **A real prop on the dashboard** with the live screen on its glass, in four models, placed by the player
+- **Hold a key** (comma by default) or SELECT on a gamepad to open the menu on the device itself
+- Install by **item** or by **command** (`/rtechinstall`), with the progress shown on the device's own screen
+
 ### Turbo & gearbox
 
 - **Turbo tuning**: find the right boost target for each car and keep it by plate
-- **Manual gearbox**: paddle or manual shifting, with a shift prompt
+- **Manual gearbox**: shift with the game's keys or pick your own, with a full screen shift prompt and a beep
 - **Normal, Sport and Eco** modes. Eco softens power and top speed and has its own trip screen
 
 ### Pops & bangs
@@ -48,8 +54,12 @@ The player installs the RTech in a car and gets a digital dash on screen, the ki
 
 ## Requirements
 
-- `ox_lib`
-- `oxmysql`
+- [`ox_lib`](https://github.com/overextended/ox_lib)
+- [`oxmysql`](https://github.com/overextended/oxmysql)
+- **OneSync** enabled on the server
+- **GTA game build 3095 or newer** (`sv_enforceGameBuild`): the manual gearbox is the game's own
+- The `strAdvancedFlags` line in the `handling.meta` of the cars that will use the manual gearbox. Many add-on cars
+  do not have it: `tools/add_advanced_flags.bat`, included, adds it for you
 - Your framework, if any
 
 ## Frameworks
